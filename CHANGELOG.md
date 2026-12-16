@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-16
+
 ### Added
 
 - E.ON Next account device (United Kingdom, cloud): electricity and gas meter readings, account balance, Next Drive smart charging slot and next slot.
@@ -28,4 +30,5 @@ the notes of the version's GitHub Release.
 
 - Manifest: the e-mail and account number fields use the `string` type, as the store requires (it rejected `text`).
 
-[Unreleased]: https://github.com/gboulvin/gladys-e-on-next/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-e-on-next/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-e-on-next/releases/tag/v1.1.0

@@ -44,7 +44,7 @@
     },
     {
       "key": "email",
-      "type": "text",
+      "type": "string",
       "label": {
         "en": "E-mail",
         "fr": "E-mail",
@@ -84,7 +84,7 @@
     },
     {
       "key": "account_number",
-      "type": "text",
+      "type": "string",
       "label": {
         "en": "Account number",
         "fr": "Numéro de compte",

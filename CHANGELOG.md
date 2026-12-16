@@ -24,4 +24,8 @@ the notes of the version's GitHub Release.
 
 - `@gladysassistant/integration-sdk` checked: 0.16.1 is already the latest version.
 
+### Fixed
+
+- Manifest: the e-mail and account number fields use the `string` type, as the store requires (it rejected `text`).
+
 [Unreleased]: https://github.com/gboulvin/gladys-e-on-next/commits/main

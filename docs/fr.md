@@ -1,21 +1,27 @@
 # E.ON Next
 
-Intégration E.ON Next pour Gladys Assistant.
+Intégration Gladys pour E.ON Next (Royaume-Uni) : relevés de compteurs, solde du compte et recharge intelligente Next Drive pour véhicule électrique, lus dans le cloud E.ON Next.
 
 ## Installation
 
-1. Dans Gladys, ouvrez **Intégrations**, puis le store des intégrations externes.
-2. Cherchez **E.ON Next** et cliquez sur **Installer**.
-3. Attendez que le conteneur démarre : l'intégration apparaît dans la liste.
+Dans Gladys, ouvrez **Intégrations**, puis le magasin d'intégrations externes, cherchez **E.ON Next** et cliquez sur **Installer**.
 
 ## Configuration
 
-Ouvrez l'onglet **Configuration** de l'intégration et remplissez les champs demandés. Chaque champ est expliqué directement à l'écran. Enregistrez : l'intégration se connecte et affiche son état.
+Renseignez l'**e-mail** et le **mot de passe** de votre compte en ligne E.ON Next. Le **numéro de compte** est facultatif (le premier compte est utilisé si vide). L'**intervalle de rafraîchissement** est de 30 minutes par défaut (5 minutes minimum). **Tester la connexion** vérifie vos informations. L'intégration est uniquement cloud : rien n'est installé chez vous, et votre mot de passe reste sur votre Gladys.
 
-## Utilisation
+## Appareils
 
-Les appareils trouvés par l'intégration apparaissent dans Gladys. Vous pouvez les ajouter à vos tableaux de bord et les utiliser dans vos scènes.
+Une fois connecté, un appareil **E.ON Next <compte>** apparaît : relevé du compteur d'électricité (kWh), relevé du compteur de gaz (kWh), solde du compte (GBP, négatif = crédit), créneau de charge Next Drive actif ou non, et prochain créneau.
+
+## Scènes et tableaux de bord
+
+**Déclencheurs** : _Créneau de charge Next Drive démarré_ et _Nouveau relevé de compteur_ (filtre électricité ou gaz). **Action** : _Rafraîchir les données E.ON Next_, qui renvoie les relevés aux actions suivantes. **Widget** : _E.ON Next_ affiche le relevé d'électricité, le solde, le créneau Next Drive et un bouton de rafraîchissement.
+
+## Limites
+
+E.ON Next n'a pas de documentation publique : l'intégration utilise la même API en ligne que l'application E.ON Next. Les données absentes (pas de gaz, pas de véhicule) restent vides. Les relevés dépendent de ce que publie E.ON Next, souvent une fois par jour.
 
 ## Aide
 
-Une question ou un problème ? Posez-la sur le [forum de la communauté Gladys](https://community.gladysassistant.com) ou ouvrez une issue sur le [dépôt GitHub](https://github.com/gboulvin/gladys-e-on-next/issues).
+Ouvrez un ticket sur le dépôt de l'intégration.

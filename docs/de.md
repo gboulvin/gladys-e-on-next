@@ -1,21 +1,27 @@
 # E.ON Next
 
-E.ON Next-Integration für Gladys Assistant.
+Gladys-Integration für E.ON Next (Vereinigtes Königreich): Zählerstände, Kontostand und intelligentes Laden von Elektroautos mit Next Drive, gelesen aus der E.ON-Next-Cloud.
 
 ## Installation
 
-1. Öffnen Sie in Gladys **Integrationen** und dann den Store für externe Integrationen.
-2. Suchen Sie **E.ON Next** und klicken Sie auf **Installieren**.
-3. Warten Sie, bis der Container gestartet ist: Die Integration erscheint in der Liste.
+Öffnen Sie in Gladys **Integrationen** und den Store für externe Integrationen, suchen Sie **E.ON Next** und klicken Sie auf **Installieren**.
 
 ## Konfiguration
 
-Öffnen Sie den Reiter **Konfiguration** der Integration und füllen Sie die angeforderten Felder aus. Jedes Feld wird direkt auf dem Bildschirm erklärt. Speichern Sie: Die Integration verbindet sich und zeigt ihren Status an.
+Geben Sie **E-Mail** und **Passwort** Ihres E.ON-Next-Online-Kontos ein. Die **Kontonummer** ist optional (bei leerem Feld wird das erste Konto verwendet). Das **Aktualisierungsintervall** beträgt standardmäßig 30 Minuten (mindestens 5 Minuten). **Verbindung testen** prüft Ihre Angaben. Die Integration nutzt nur die Cloud: zu Hause wird nichts installiert, und Ihr Passwort bleibt auf Ihrem Gladys.
 
-## Verwendung
+## Geräte
 
-Die von der Integration gefundenen Geräte erscheinen in Gladys. Sie können sie zu Ihren Dashboards hinzufügen und in Ihren Szenen verwenden.
+Nach der Verbindung erscheint ein Gerät **E.ON Next <Konto>**: Stromzählerstand (kWh), Gaszählerstand (kWh), Kontostand (GBP, negativ = Guthaben), ob ein Next-Drive-Ladeslot aktiv ist, und der nächste Slot.
+
+## Szenen und Dashboards
+
+**Auslöser**: _Next-Drive-Ladeslot gestartet_ und _Neuer Zählerstand_ (Filter Strom oder Gas). **Aktion**: _E.ON-Next-Daten aktualisieren_, die die Werte an die folgenden Aktionen weitergibt. **Widget**: _E.ON Next_ zeigt Stromzählerstand, Kontostand, Next-Drive-Slot und eine Schaltfläche zum Aktualisieren.
+
+## Grenzen
+
+E.ON Next hat keine öffentliche Dokumentation: Die Integration nutzt dieselbe Online-API wie die E.ON-Next-App. Fehlende Daten (kein Gas, kein Fahrzeug) bleiben leer. Die Zählerstände hängen davon ab, was E.ON Next veröffentlicht, oft einmal täglich.
 
 ## Hilfe
 
-Eine Frage oder ein Problem? Fragen Sie im [Forum der Gladys-Community](https://community.gladysassistant.com) oder eröffnen Sie ein Issue im [GitHub-Repository](https://github.com/gboulvin/gladys-e-on-next/issues).
+Öffnen Sie ein Issue im Repository der Integration.

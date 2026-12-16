@@ -3,177 +3,331 @@
   "type": "device",
   "name": "E.ON Next",
   "description": {
-    "en": "Next Drive (EV) + consommation",
-    "fr": "Intégration E.ON Next pour Gladys Assistant.",
-    "de": "E.ON Next-Integration für Gladys Assistant.",
-    "es": "Integración de E.ON Next para Gladys Assistant."
+    "en": "E.ON Next energy usage and Next Drive EV smart charging",
+    "fr": "Consommation E.ON Next et recharge intelligente Next Drive",
+    "de": "E.ON Next Verbrauch und Next Drive Ladeplanung für E-Autos",
+    "es": "Consumo de E.ON Next y carga inteligente Next Drive para VE"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-e-on-next:1.0.0",
-  "gladys_version": ">=5.1.0",
+  "gladys_version": ">=5.3.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-e-on-next/main/cover.png",
   "categories": ["energy"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Sign in with your E.ON Next online account (United Kingdom). The integration reads your meter readings, your balance and your Next Drive charging slots.",
+        "fr": "Connectez-vous avec votre compte en ligne E.ON Next (Royaume-Uni). L’intégration lit vos relevés de compteurs, votre solde et vos créneaux de charge Next Drive.",
+        "de": "Melden Sie sich mit Ihrem E.ON-Next-Konto (Vereinigtes Königreich) an. Die Integration liest Zählerstände, Kontostand und Next-Drive-Ladezeiten.",
+        "es": "Inicie sesión con su cuenta en línea de E.ON Next (Reino Unido). La integración lee sus lecturas de contador, su saldo y sus franjas de carga Next Drive."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://www.eonnext.com/",
+          "label": {
+            "en": "E.ON Next website",
+            "fr": "Site E.ON Next",
+            "de": "E.ON-Next-Website",
+            "es": "Sitio de E.ON Next"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "email",
+      "type": "text",
+      "label": {
+        "en": "E-mail",
+        "fr": "E-mail",
+        "de": "E-Mail",
+        "es": "Correo electrónico"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "description": {
+        "en": "E-mail address of your E.ON Next account.",
+        "fr": "Adresse e-mail de votre compte E.ON Next.",
+        "de": "E-Mail-Adresse Ihres E.ON-Next-Kontos.",
+        "es": "Correo electrónico de su cuenta E.ON Next."
+      },
+      "placeholder": {
+        "en": "e.g. name@example.com",
+        "fr": "ex. nom@exemple.com",
+        "de": "z. B. name@beispiel.de",
+        "es": "p. ej. nombre@ejemplo.com"
+      },
+      "required": true
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "key": "password",
+      "type": "secret",
+      "label": {
+        "en": "Password",
+        "fr": "Mot de passe",
+        "de": "Passwort",
+        "es": "Contraseña"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
+      "description": {
+        "en": "Password of your E.ON Next account. It stays on your Gladys.",
+        "fr": "Mot de passe de votre compte E.ON Next. Il reste sur votre Gladys.",
+        "de": "Passwort Ihres E.ON-Next-Kontos. Es bleibt auf Ihrem Gladys.",
+        "es": "Contraseña de su cuenta E.ON Next. Se queda en su Gladys."
+      },
+      "required": true
     },
     {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "key": "account_number",
+      "type": "text",
+      "label": {
+        "en": "Account number",
+        "fr": "Numéro de compte",
+        "de": "Kontonummer",
+        "es": "Número de cuenta"
+      },
+      "description": {
+        "en": "Optional: leave empty to use your first account.",
+        "fr": "Facultatif : laissez vide pour utiliser votre premier compte.",
+        "de": "Optional: leer lassen, um Ihr erstes Konto zu verwenden.",
+        "es": "Opcional: déjelo vacío para usar su primera cuenta."
+      },
+      "placeholder": {
+        "en": "e.g. A-1234ABCD",
+        "fr": "ex. A-1234ABCD",
+        "de": "z. B. A-1234ABCD",
+        "es": "p. ej. A-1234ABCD"
+      },
+      "required": false
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often E.ON Next is queried, in seconds (5 minutes minimum).",
+        "fr": "Fréquence d’interrogation d’E.ON Next, en secondes (5 minutes minimum).",
+        "de": "Wie oft E.ON Next abgefragt wird, in Sekunden (mindestens 5 Minuten).",
+        "es": "Frecuencia de consulta a E.ON Next, en segundos (mínimo 5 minutos)."
       },
       "required": false,
-      "default": 300,
-      "min": 60,
-      "max": 3600
+      "default": 1800,
+      "min": 300,
+      "max": 86400
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "charge_slot_started",
+      "label": {
+        "en": "Next Drive charging slot started",
+        "fr": "Créneau de charge Next Drive démarré",
+        "de": "Next-Drive-Ladeslot gestartet",
+        "es": "Franja de carga Next Drive iniciada"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "A smart charging slot of Next Drive has just begun.",
+        "fr": "Un créneau de charge intelligente Next Drive vient de commencer.",
+        "de": "Ein intelligenter Next-Drive-Ladeslot hat gerade begonnen.",
+        "es": "Acaba de empezar una franja de carga inteligente de Next Drive."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
+          "label": {
+            "en": "Account",
+            "fr": "Compte",
+            "de": "Konto",
+            "es": "Cuenta"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "end",
+          "type": "string",
+          "label": {
+            "en": "Slot end (ISO date)",
+            "fr": "Fin du créneau (date ISO)",
+            "de": "Slot-Ende (ISO-Datum)",
+            "es": "Fin de la franja (fecha ISO)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "new_meter_reading",
+      "label": {
+        "en": "New meter reading",
+        "fr": "Nouveau relevé de compteur",
+        "de": "Neuer Zählerstand",
+        "es": "Nueva lectura de contador"
+      },
+      "description": {
+        "en": "E.ON Next published a new electricity or gas reading.",
+        "fr": "E.ON Next a publié un nouveau relevé d’électricité ou de gaz.",
+        "de": "E.ON Next hat einen neuen Strom- oder Gaszählerstand veröffentlicht.",
+        "es": "E.ON Next publicó una nueva lectura de electricidad o gas."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Account",
+            "fr": "Compte",
+            "de": "Konto",
+            "es": "Cuenta"
+          }
         },
         {
-          "key": "target",
+          "key": "fuel",
           "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
+          "label": {
+            "en": "Energy",
+            "fr": "Énergie",
+            "de": "Energie",
+            "es": "Energía"
+          },
           "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
+            {
+              "value": "electricity",
+              "label": {
+                "en": "Electricity",
+                "fr": "Électricité",
+                "de": "Strom",
+                "es": "Electricidad"
+              }
+            },
+            {
+              "value": "gas",
+              "label": {
+                "en": "Gas",
+                "fr": "Gaz",
+                "de": "Gas",
+                "es": "Gas"
+              }
+            }
           ]
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "fuel",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Energy",
+            "fr": "Énergie",
+            "de": "Energie",
+            "es": "Energía"
+          }
+        },
+        {
+          "key": "value",
+          "type": "number",
+          "label": {
+            "en": "Reading (kWh)",
+            "fr": "Relevé (kWh)",
+            "de": "Zählerstand (kWh)",
+            "es": "Lectura (kWh)"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "refresh_data",
+      "label": {
+        "en": "Refresh E.ON Next data",
+        "fr": "Rafraîchir les données E.ON Next",
+        "de": "E.ON-Next-Daten aktualisieren",
+        "es": "Actualizar datos de E.ON Next"
       },
-      "timeout_seconds": 15,
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ],
+      "description": {
+        "en": "Fetch readings, balance and charging slots now.",
+        "fr": "Récupère maintenant relevés, solde et créneaux de charge.",
+        "de": "Ruft Zählerstände, Kontostand und Ladeslots jetzt ab.",
+        "es": "Obtiene ahora lecturas, saldo y franjas de carga."
+      },
+      "timeout_seconds": 30,
       "outputs": [
         {
-          "key": "signalled",
+          "key": "electricity_kwh",
+          "type": "number",
+          "label": {
+            "en": "Electricity (kWh)",
+            "fr": "Électricité (kWh)",
+            "de": "Strom (kWh)",
+            "es": "Electricidad (kWh)"
+          }
+        },
+        {
+          "key": "gas_kwh",
+          "type": "number",
+          "label": {
+            "en": "Gas (kWh)",
+            "fr": "Gaz (kWh)",
+            "de": "Gas (kWh)",
+            "es": "Gas (kWh)"
+          }
+        },
+        {
+          "key": "charge_slot_active",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "Charging slot active",
+            "fr": "Créneau de charge actif",
+            "de": "Ladeslot aktiv",
+            "es": "Franja de carga activa"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "eon_status",
+      "label": {
+        "en": "E.ON Next",
+        "fr": "E.ON Next",
+        "de": "E.ON Next",
+        "es": "E.ON Next"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Electricity reading, balance and Next Drive slot.",
+        "fr": "Relevé d’électricité, solde et créneau Next Drive.",
+        "de": "Stromzählerstand, Kontostand und Next-Drive-Slot.",
+        "es": "Lectura de electricidad, saldo y franja Next Drive."
+      },
+      "icon": "zap",
+      "action_timeout_seconds": 30
     }
-  ]
+  ],
+  "countries": ["GB"]
 }

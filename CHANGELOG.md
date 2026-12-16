@@ -12,6 +12,16 @@ the notes of the version's GitHub Release.
 
 ### Added
 
-- First version of the E.ON Next integration, created from the Gladys JavaScript template.
+- E.ON Next account device (United Kingdom, cloud): electricity and gas meter readings, account balance, Next Drive smart charging slot and next slot.
+- Scene triggers _Next Drive charging slot started_ and _New meter reading_, scene action _Refresh E.ON Next data_, dashboard widget _E.ON Next_.
+- "Test the connection" action, manifest texts and documentation in English, French, German and Spanish.
+
+### Removed
+
+- The demo devices, the Open-Meteo weather example and their tests from the template.
+
+### Changed
+
+- `@gladysassistant/integration-sdk` checked: 0.16.1 is already the latest version.
 
 [Unreleased]: https://github.com/gboulvin/gladys-e-on-next/commits/main
